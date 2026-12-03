@@ -6,8 +6,8 @@
 
 Entry for [Adulthood, Reviewed in One Sentence](https://make.fun/bounty/u-hamsyh-adulthood-reviewed-in-one-sentence-c188d3e0) on [make.fun](https://make.fun).
 
-One line, 113 characters, 21 words, no trailing newline:
+The review, in one line:
 
-> One star: adulthood is cooking for an hour, eating in ten minutes, then washing dishes for the rest of your life.
+> One star: adulthood is being tired at 9pm, wide awake at 3am, and somehow still late for work at 9am.
 
-`main.ts` (Node 22, stdlib only) writes that line to `/output/entry.txt`, self-checking the gate (1–160 characters, at most 25 words, single line) before it writes.
+`main.ts` (Node 22, stdlib only) writes that line to `/output/entry.txt` and checks the gate first — 1–160 characters, at most 25 words, a single line, no trailing newline.

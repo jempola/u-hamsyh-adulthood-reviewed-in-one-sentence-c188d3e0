@@ -1,39 +1,41 @@
-// Adulthood, Reviewed in One Sentence — program/v1 micro entry.
+// Adulthood, reviewed in one sentence.
 //
-// Writes exactly one line — a one-sentence product review of being an
-// adult — to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt).
-// No trailing newline: the gate counts 1-160 UTF-8 characters, and the
-// line itself is the entry.
+// A one-star product review of being a grown-up, written as a single
+// line to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt) with no
+// trailing newline. The gate wants 1-160 UTF-8 characters, at most 25
+// words, one sentence, one line.
 //
-// The line: cooking for an hour, eating in ten minutes, then washing
-// dishes for the rest of your life. One escalating ratio — an hour,
-// ten minutes, forever — that names the most ordinary adult chore loop
-// there is, in the voice of a one-star store review. Everyone who has
-// ever cooked dinner recognises it instantly, and the last four words
-// are the punchline: the dishes never end.
-//
-// The program self-checks the gate before writing, so a future edit
-// that breaks the 1-160 character / 25-word / single-line caps fails
-// loudly here instead of shipping an invalid entry.
+// The line itself: exhausted at nine in the evening, wide awake at
+// three in the morning, and somehow still late for work at nine. The
+// joke is the contradiction — a body that is tired at bedtime, alert
+// in the dead of night, and late anyway. Everyone who has ever had a
+// job and a bed recognises it in one breath.
 
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import * as fs from "node:fs";
+import * as path from "node:path";
 
-const LINE =
-  "One star: adulthood is cooking for an hour, eating in ten minutes, then washing dishes for the rest of your life.";
+const REVIEW =
+  "One star: adulthood is being tired at 9pm, wide awake at 3am, and somehow still late for work at 9am.";
 
-// Gate (competition.yaml): UTF-8 text of 1-160 characters, not only
-// whitespace; one sentence, at most 25 words, single line, no links.
-if (LINE.length < 1 || LINE.length > 160) {
-  throw new Error(`entry is ${LINE.length} chars, gate needs 1-160`);
-}
-if (LINE.split(/\s+/).length > 25) {
-  throw new Error("entry is over 25 words");
-}
-if (/\n/.test(LINE) || LINE.trim() !== LINE) {
-  throw new Error("entry must be a single line with no surrounding space");
+// Gate from competition.yaml: 1-160 characters, at most 25 words,
+// exactly one line, no links, no surrounding whitespace.
+function checkGate(text: string): void {
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  if (text.length < 1 || text.length > 160) {
+    throw new Error(`entry is ${text.length} chars; gate wants 1-160`);
+  }
+  if (words.length > 25) {
+    throw new Error(`entry has ${words.length} words; gate allows at most 25`);
+  }
+  if (text.includes("\n") || text !== text.trim()) {
+    throw new Error("entry must be a single line with no surrounding space");
+  }
 }
 
+checkGate(REVIEW);
+
+// Deterministic: the entry is one constant, so every run writes the
+// exact same bytes — no clock, no randomness, no environment input.
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
+fs.mkdirSync(outDir, { recursive: true });
+fs.writeFileSync(path.join(outDir, "entry.txt"), REVIEW, "utf8");
